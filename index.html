@@ -166,7 +166,78 @@
         }
 
         /* 我最得意的一个站点 — 段落增强 */
-        #myvitepress p {
+        #917867 p {
+            font-size: 1.2rem;
+            color: #334155;
+            background: rgba(241, 245, 249, 0.8);
+            padding: 1.4rem 2rem;
+            border-radius: 1.8rem;
+            border-left: 6px solid #fbbf24;
+            font-weight: 400;
+            line-height: 1.6;
+            letter-spacing: 0.2px;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);
+            backdrop-filter: blur(4px);
+            margin-top: 0.25rem;
+            transition: background 0.2s;
+        }
+
+        #917867 p:hover {
+            background: rgba(241, 245, 249, 0.95);
+        }
+
+        /* 在段落前增加一个得意小图标 */
+        #917867 p::before {
+            content: "🏆 ";
+            font-size: 1.6rem;
+            margin-right: 0.3rem;
+            vertical-align: middle;
+            filter: drop-shadow(0 2px 4px rgba(251, 191, 36, 0.3));
+        }
+        
+        #917867 a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: #1e293b;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.85rem 2.2rem;
+            border-radius: 3rem;
+            letter-spacing: 0.3px;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 18px -6px rgba(30, 41, 59, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1.05rem;
+        }
+
+        #917867 a:hover {
+            background: #0f172a;
+            box-shadow: 0 12px 22px -8px rgba(15, 23, 42, 0.4);
+            transform: translateY(-2px);
+        }
+
+        #917867 a:active {
+            transform: translateY(1px);
+            box-shadow: 0 6px 12px -6px rgba(15, 23, 42, 0.5);
+        }
+
+        /* 伪元素箭头增强可点击感 */
+        #917867 a::after {
+            content: "→";
+            font-size: 1.2rem;
+            margin-left: 0.2rem;
+            transition: transform 0.2s ease;
+        }
+
+        #myvitepress a:hover::after {
+            transform: translateX(4px);
+        }
+
+        /* 我最得意的一个站点 — 段落增强 */
+        #917867 p {
             font-size: 1.2rem;
             color: #334155;
             background: rgba(241, 245, 249, 0.8);
@@ -187,7 +258,7 @@
         }
 
         /* 在段落前增加一个得意小图标 */
-        #myvitepress p::before {
+        #917867 p::before {
             content: "🏆 ";
             font-size: 1.6rem;
             margin-right: 0.3rem;
@@ -294,6 +365,16 @@
                 </div>
                 <!-- 原始 a 标签保持不变，href 也不变；添加类增强样式，依然保留文本 -->
                 <a href="http://blog.srytmain.cc.cd" target="_blank" rel="noopener noreferrer">我的Vitepress站点。</a>
+            </div>
+            
+             <div id="917867">
+            <!-- 原始链接将被保留，增加类方便布局和装饰 -->
+            <div class="link-section">
+                <div class="link-label">
+                    <span>😍</span> 神秘站点
+                </div>
+                <!-- 原始 a 标签保持不变，href 也不变；添加类增强样式，依然保留文本 -->
+                <a href="http://917867.srytmain.cc.cd" target="_blank" rel="noopener noreferrer">不要打开!😍</a>
             </div>
 
             <!-- 原文段落保留，文字完全一致，仅增加视觉强调 -->
