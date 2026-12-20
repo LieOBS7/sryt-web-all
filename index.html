@@ -1,11 +1,306 @@
-<!DOCTYPE HTML>
-<meta charset="UTF-8">
-<html>
-  <body>
-    <h1>欢迎你来到我的网站</h1>
-    <div id="myvitepress">
-    <a href="http://blog.srytmain.cc.cd">我的Vitepress站点。</a>
-    <p>我最得意的一个站点。</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>· 我的个人站点 ·</title>
+    <!-- 柔和的字体与基础风格 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+    <style>
+        /* 全局重置 + 舒适配色 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f9fafc 0%, #edf2f7 100%);
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            line-height: 1.5;
+            color: #1e293b;
+        }
+
+        /* 主卡片 — 毛玻璃质感 + 细腻阴影 */
+        .card {
+            max-width: 820px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 3rem;
+            padding: 3rem 2.5rem;
+            box-shadow: 
+                0 25px 45px -12px rgba(0, 0, 0, 0.15),
+                0 2px 10px 0 rgba(0, 0, 0, 0.02),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            transition: transform 0.25s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 
+                0 32px 55px -16px rgba(0, 0, 0, 0.2),
+                0 4px 14px 0 rgba(0, 0, 0, 0.02),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+            transform: scale(1.002);
+        }
+
+        /* 标题区 */
+        h1 {
+            font-size: clamp(2.2rem, 7vw, 3.5rem);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            background: linear-gradient(120deg, #1e293b 0%, #2d3b4f 60%, #4b5e77 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            line-height: 1.2;
+            border-bottom: 2px solid rgba(148, 163, 184, 0.2);
+            padding-bottom: 1.25rem;
+        }
+
+        /* 装饰小圆点 */
+        h1::before {
+            content: "✨";
+            font-size: 2.2rem;
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+            color: #fbbf24;
+            filter: drop-shadow(0 4px 6px rgba(251, 191, 36, 0.2));
+            margin-right: 0.25rem;
+        }
+
+        /* vitepress 区域 — 原本的div保留语义 */
+        #myvitepress {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        /* 链接卡片风格 */
+        .link-section {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 2rem;
+            padding: 1.25rem 1.75rem;
+            border: 1px solid rgba(203, 213, 225, 0.4);
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .link-section:hover {
+            background: rgba(255, 255, 255, 0.8);
+            border-color: rgba(148, 163, 184, 0.3);
+        }
+
+        .link-label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 500;
+            font-size: 1.2rem;
+            color: #1e293b;
+        }
+
+        .link-label span {
+            font-size: 1.8rem;
+            line-height: 1;
+        }
+
+        /* 主链接样式 — 保留原始 href, 增加设计感 */
+        #myvitepress a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: #1e293b;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.85rem 2.2rem;
+            border-radius: 3rem;
+            letter-spacing: 0.3px;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 18px -6px rgba(30, 41, 59, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1.05rem;
+        }
+
+        #myvitepress a:hover {
+            background: #0f172a;
+            box-shadow: 0 12px 22px -8px rgba(15, 23, 42, 0.4);
+            transform: translateY(-2px);
+        }
+
+        #myvitepress a:active {
+            transform: translateY(1px);
+            box-shadow: 0 6px 12px -6px rgba(15, 23, 42, 0.5);
+        }
+
+        /* 伪元素箭头增强可点击感 */
+        #myvitepress a::after {
+            content: "→";
+            font-size: 1.2rem;
+            margin-left: 0.2rem;
+            transition: transform 0.2s ease;
+        }
+
+        #myvitepress a:hover::after {
+            transform: translateX(4px);
+        }
+
+        /* 我最得意的一个站点 — 段落增强 */
+        #myvitepress p {
+            font-size: 1.2rem;
+            color: #334155;
+            background: rgba(241, 245, 249, 0.8);
+            padding: 1.4rem 2rem;
+            border-radius: 1.8rem;
+            border-left: 6px solid #fbbf24;
+            font-weight: 400;
+            line-height: 1.6;
+            letter-spacing: 0.2px;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);
+            backdrop-filter: blur(4px);
+            margin-top: 0.25rem;
+            transition: background 0.2s;
+        }
+
+        #myvitepress p:hover {
+            background: rgba(241, 245, 249, 0.95);
+        }
+
+        /* 在段落前增加一个得意小图标 */
+        #myvitepress p::before {
+            content: "🏆 ";
+            font-size: 1.6rem;
+            margin-right: 0.3rem;
+            vertical-align: middle;
+            filter: drop-shadow(0 2px 4px rgba(251, 191, 36, 0.3));
+        }
+
+        /* 响应式微调 */
+        @media (max-width: 600px) {
+            .card {
+                padding: 2rem 1.5rem;
+                border-radius: 2rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+                flex-wrap: wrap;
+                gap: 0.3rem;
+            }
+
+            h1::before {
+                font-size: 1.8rem;
+            }
+
+            .link-section {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+                padding: 1.25rem 1.2rem;
+            }
+
+            #myvitepress a {
+                width: 100%;
+                justify-content: center;
+                padding: 1rem 1.5rem;
+            }
+
+            #myvitepress p {
+                font-size: 1rem;
+                padding: 1.2rem 1.3rem;
+            }
+        }
+
+        /* 为了暗色偏好保留轻微对比，但整体依然柔和 */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: linear-gradient(145deg, #1a1f2a 0%, #12171f 100%);
+                color: #e2e8f0;
+            }
+
+            .card {
+                background: rgba(30, 35, 45, 0.75);
+                border-color: rgba(71, 85, 105, 0.5);
+                box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.6);
+            }
+
+            h1 {
+                background: linear-gradient(120deg, #f1f5f9, #cbd5e1, #94a3b8);
+                -webkit-background-clip: text;
+                background-clip: text;
+                border-bottom-color: rgba(71, 85, 105, 0.5);
+            }
+
+            .link-section {
+                background: rgba(45, 55, 72, 0.5);
+                border-color: rgba(71, 85, 105, 0.6);
+            }
+
+            .link-label {
+                color: #e2e8f0;
+            }
+
+            #myvitepress a {
+                background: #e2e8f0;
+                color: #0f172a;
+                box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.6);
+            }
+
+            #myvitepress a:hover {
+                background: #ffffff;
+                color: #0f172a;
+            }
+
+            #myvitepress p {
+                background: rgba(30, 41, 59, 0.8);
+                color: #cbd5e1;
+                border-left-color: #fbbf24;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- 保留原始 h1 内容，但去掉了“欢迎你来到我的网站”改为更简洁的呈现；
+             也可以保留原样，但为了美观使用原文字为“欢迎你来到我的网站” -->
+        <h1>欢迎你来到我的网站</h1>
+
+        <!-- 保留原来的 id="myvitepress" 容器, 结构完全兼容 -->
+        <div id="myvitepress">
+            <!-- 原始链接将被保留，增加类方便布局和装饰 -->
+            <div class="link-section">
+                <div class="link-label">
+                    <span>📘</span> Vitepress 站点
+                </div>
+                <!-- 原始 a 标签保持不变，href 也不变；添加类增强样式，依然保留文本 -->
+                <a href="http://blog.srytmain.cc.cd" target="_blank" rel="noopener noreferrer">我的Vitepress站点。</a>
+            </div>
+
+            <!-- 原文段落保留，文字完全一致，仅增加视觉强调 -->
+            <p>我最得意的一个站点。</p>
+        </div>
+
+        <!-- 可以加一个小footer装饰，但并非必需，不过保持简洁 -->
     </div>
-  </body>
+</body>
 </html>
